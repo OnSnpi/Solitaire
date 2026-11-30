@@ -1205,7 +1205,8 @@ window.SolitaireApp.App = (async () => {
 
   // Async Boot: Reads native Android SharedPreferences first, falls back & migrates from localStorage
   const loaded = await E.loadFromStorage();
-  if (!loaded) {
+  const alreadyWon = loaded && (state.isGameOver || state.foundations.reduce((acc, p) => acc + p.length, 0) === 52);
+  if (!loaded || alreadyWon) {
     dealNewGame(true);
   } else {
     renderAll();
