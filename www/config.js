@@ -14,6 +14,7 @@ window.SolitaireApp.Config = (() => {
     { id: 'watermark', req: 5 },
     { id: 'solid4', req: 10 },
     { id: 'canasta-lite', req: 17 },
+    { id: 'royal-lineart', req: 25 },
     { id: 'canasta', req: 40 }
   ];
 
@@ -27,7 +28,7 @@ window.SolitaireApp.Config = (() => {
   ];
 
   const ROYAL_GOLD_REQ = 52;
-  const ALL_MILESTONES = [1, 3, 5, 7, 10, 13, 17, 20, 30, 40, 52];
+  const ALL_MILESTONES = [1, 3, 5, 7, 10, 13, 17, 20, 25, 30, 40, 52];
 
   const SUIT_PATHS = {
     spades: 'M12 2C9 6.5 4 10.2 4 14.2C4 16.9 6.1 19 8.7 19C10.1 19 11.3 18.4 12 17.4C12.7 18.4 13.9 19 15.3 19C17.9 19 20 16.9 20 14.2C20 10.2 15 6.5 12 2ZM10.4 22H13.6L12.6 17.5H11.4L10.4 22Z',
@@ -73,7 +74,7 @@ window.SolitaireApp.Config = (() => {
       royalActive: 'Aktivn\u00ed zlat\u00fd re\u017eim',
       royalReady: 'Odem\u010deno (klepni)',
       unlockedFree: 'Z\u00e1kladn\u00ed',
-      settingsUnlockInfo: '<strong>Odemknut\u00ed bonus\u016f:</strong> 1 v\u00fdhra = T\u00f3novan\u00e9 karty, 3 = Modr\u00fd klasick\u00fd, 5 = Vodoznakov\u00fd l\u00edc, 7 = \u010cerven\u00fd klasick\u00fd, 10 = \u010cty\u0159barevn\u00fd maxikontrast, 13 = \u010cerven\u00e1 r\u016f\u017eice, 17 = Canasta p\u0159ehledn\u00e1, 20 = \u010cerven\u00fd tartan, 30 = Modr\u00fd tartan, 40 = Canasta \u017eol\u00edkov\u00e9, 52 = <strong>Kr\u00e1lovsk\u00e1 zlat\u00e1 edice</strong>.',
+      settingsUnlockInfo: '<strong>Miln\u00edky:</strong> 1 T\u00f3novan\u00e9 \u2022 3 Modr\u00fd \u2022 5 Vodoznak \u2022 7 \u010cerven\u00fd \u2022 10 4-barevn\u00e9 \u2022 13 R\u016f\u017eice \u2022 17 Canasta \u2022 20 \u010c. tartan \u2022 25 <strong>Kr\u00e1lovsk\u00e1 rytina</strong> \u2022 30 M. tartan \u2022 40 \u017dol\u00edkov\u00e9 \u2022 52 <strong>Zlat\u00e1 edice</strong>',
       restartBtn: '\u21bb Restartovat tuto hru',
       saveCloseBtn: 'Ulo\u017eit a zav\u0159\u00edt',
       newModalTitle: 'Nov\u00e1 hra',
@@ -111,18 +112,19 @@ window.SolitaireApp.Config = (() => {
         diamonds: 'K\u00e1ry'
       },
       faces: {
-        classic: 'Klasick\u00fd kontrast',
+        classic: 'Klasick\u00fd',
         tinted: 'T\u00f3novan\u00e9',
-        watermark: 'Vodoznakov\u00fd',
-        solid4: '\u010cty\u0159barevn\u00fd maxikontrast',
-        'canasta-lite': 'Canasta p\u0159ehledn\u00e1',
-        canasta: 'Canasta \u017eol\u00edkov\u00e9'
+        watermark: 'Vodoznak',
+        solid4: '4-barevn\u00e9',
+        'canasta-lite': 'Canasta',
+        'royal-lineart': 'Kr\u00e1lovsk\u00e1 rytina',
+        canasta: '\u017dol\u00edkov\u00e9'
       },
       backs: {
         blue_diamond: 'Modr\u00e1 s\u00ed\u0165',
-        navy_classic: 'Modr\u00fd klasick\u00fd',
-        red_classic: '\u010cerven\u00fd klasick\u00fd',
-        red_rosette: '\u010cerven\u00e1 r\u016f\u017eice',
+        navy_classic: 'Modr\u00fd',
+        red_classic: '\u010cerven\u00fd',
+        red_rosette: 'R\u016f\u017eice',
         red_tartan: '\u010cerven\u00fd tartan',
         blue_tartan: 'Modr\u00fd tartan'
       }
@@ -163,7 +165,7 @@ window.SolitaireApp.Config = (() => {
       royalActive: 'Royal Gold active',
       royalReady: 'Unlocked (tap)',
       unlockedFree: 'Default',
-      settingsUnlockInfo: '<strong>Unlock Rewards:</strong> 1 win = Tinted Faces, 3 = Navy Classic, 5 = Watermark Face, 7 = Red Classic, 10 = 4-Color Max Contrast, 13 = Red Rosette, 17 = Canasta Clean, 20 = Red Tartan, 30 = Blue Tartan, 40 = Canasta Rummy, 52 = <strong>Royal Gold Edition</strong>.',
+      settingsUnlockInfo: '<strong>Milestones:</strong> 1 Tinted \u2022 3 Navy \u2022 5 Watermark \u2022 7 Red \u2022 10 4-Color \u2022 13 Rosette \u2022 17 Canasta \u2022 20 Red Tartan \u2022 25 <strong>Royal Engraving</strong> \u2022 30 Blue Tartan \u2022 40 Rummy \u2022 52 <strong>Royal Gold</strong>',
       restartBtn: '\u21bb Restart this deal',
       saveCloseBtn: 'Save and close',
       newModalTitle: 'New Game',
@@ -184,7 +186,7 @@ window.SolitaireApp.Config = (() => {
             <li><strong>Tableau (7 columns):</strong> Build down (K, Q, J, 10\u2026 2) in alternating <strong>Red</strong> and <strong>Black</strong> colors.</li>
             <li><strong>Smart Placement (A, 2, K):</strong> Tapping Aces and Twos moves them straight to foundations; Kings automatically fill the leftmost empty column.</li>
             <li><strong>Stock Pile:</strong> Draw the next card by tapping the stock pile or any empty table area.</li>
-            <li><strong>Swipe Left to Undo (\u21a9):</strong> Swipe right-to-left across at least half the screen width on empty board space to undo your last move.</li>
+            <li><strong>Swipe Left to Undo (\u21a9):</strong> Swipe right-to-left on empty board space to undo your last move.</li>
           </ul>
         </div>
         <div class="info-box-green">
@@ -192,7 +194,7 @@ window.SolitaireApp.Config = (() => {
           As soon as all tableau cards are face up, the game automatically cycles the stock and finishes the deal without pressing any extra button.
         </div>
         <p class="text-danger"><strong>Note:</strong> Once a game is won, move history is locked and Undo is disabled.</p>
-        <p class="text-amber"><strong>Rewards:</strong> Wins unlock Tinted Faces (1), Navy Classic (3), Watermark Face (5), Red Classic (7), 4-Color Max Contrast (10), Red Rosette (13), Canasta Clean (17), Red Tartan (20), Blue Tartan (30), Canasta Rummy (40), and Royal Gold Edition (52).</p>
+        <p class="text-amber"><strong>Rewards:</strong> Wins unlock Tinted Faces (1), Navy Classic (3), Watermark Face (5), Red Classic (7), 4-Color Max Contrast (10), Red Rosette (13), Canasta Clean (17), Red Tartan (20), Royal Engraving (25), Blue Tartan (30), Canasta Rummy (40), and Royal Gold Edition (52).</p>
       `,
       suitNames: {
         spades: 'Spades',
@@ -201,12 +203,13 @@ window.SolitaireApp.Config = (() => {
         diamonds: 'Diamonds'
       },
       faces: {
-        classic: 'High-Contrast',
-        tinted: 'Soft Tinted',
-        watermark: 'Watermark Suit',
-        solid4: '4-Color Max Contrast',
-        'canasta-lite': 'Canasta Clean',
-        canasta: 'Canasta Rummy'
+        classic: 'Classic',
+        tinted: 'Tinted',
+        watermark: 'Watermark',
+        solid4: '4-Color',
+        'canasta-lite': 'Canasta',
+        'royal-lineart': 'Royal Engraving',
+        canasta: 'Rummy'
       },
       backs: {
         blue_diamond: 'Blue Lattice',
@@ -428,17 +431,8 @@ window.SolitaireApp.Config = (() => {
       `;
     };
 
-    return `
-      <svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">
-        ${corners}
-        <rect x="16" y="11.5" width="28" height="65" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.3"/>
-        <g>${renderCourtHalf()}</g>
-        <g transform="translate(60, 88) rotate(180)">${renderCourtHalf()}</g>
-        <line x1="16" y1="44" x2="44" y2="44" stroke="#0f172a" stroke-width="1.1"/>
-      </svg>`;
-  }
-
-  function eightPointStarSVG(cx, cy, rOuter, rInner) {
+    let segs = '';
+    for (let i = 0; i < 8; i++) {
     let segs = '';
     for (let i = 0; i < 8; i++) {
       const a0 = (i * 45 - 90) * Math.PI / 180;
@@ -535,6 +529,9 @@ window.SolitaireApp.Config = (() => {
     renderSolid4ColorCardSVG,
     renderCanastaLiteCardSVG,
     renderCanastaCardSVG,
+    renderRoyalLineArtCardSVG,
+    renderFacePreviewSVG,
+    renderKingLineArtSVG,
     renderCardBackSVG
   };
 })();
