@@ -580,21 +580,20 @@ window.SolitaireApp.Config = (() => {
   function renderKingLineArtSVG(strokeColor = 'currentColor') {
     return `
       <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M11 12L12.5 6.5L16.5 10.5L20 5.5L23.5 10.5L27.5 6.5L29 12Z" stroke="${strokeColor}" stroke-width="1.8" stroke-linejoin="round"/>
-        <circle cx="12.5" cy="5.2" r="1" fill="${strokeColor}"/>
-        <circle cx="20" cy="4.2" r="1.1" fill="${strokeColor}"/>
-        <circle cx="27.5" cy="5.2" r="1" fill="${strokeColor}"/>
-        <line x1="10.5" y1="14.2" x2="29.5" y2="14.2" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M13.5 14.2C10.8 17 10.8 22.5 13 24.8C14.3 26.2 16 25.2 15.5 23.6C15.1 22.4 13.8 22.8 13.8 24" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M26.5 14.2C29.2 17 29.2 22.5 27 24.8C25.7 26.2 24 25.2 24.5 23.6C24.9 22.4 26.2 22.8 26.2 24" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M16 14.5V20.5C16 23.5 17.8 25.5 20 25.5C22.2 25.5 24 23.5 24 20.5V14.5" stroke="${strokeColor}" stroke-width="1.7"/>
-        <circle cx="18.2" cy="18.2" r="0.95" fill="${strokeColor}"/>
-        <circle cx="21.8" cy="18.2" r="0.95" fill="${strokeColor}"/>
-        <path d="M17.2 21.8Q20 20.3 22.8 21.8" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M15.8 22.5C16.2 26.5 18.2 28 20 28C21.8 28 23.8 26.5 24.2 22.5" stroke="${strokeColor}" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M9.5 35.5C11.5 30.5 15.5 29 20 29C24.5 29 28.5 30.5 30.5 35.5" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="13.5" y1="30.5" x2="24" y2="35.5" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
-        <line x1="16.5" y1="29.5" x2="27" y2="34.5" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M12.5 11.5L14 6.5L17.2 9.8L20 5.5L22.8 9.8L26 6.5L27.5 11.5Z" stroke="${strokeColor}" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="14" cy="5" r="0.95" fill="${strokeColor}"/>
+        <circle cx="20" cy="4" r="1.05" fill="${strokeColor}"/>
+        <circle cx="26" cy="5" r="0.95" fill="${strokeColor}"/>
+        <line x1="12" y1="13.5" x2="28" y2="13.5" stroke="${strokeColor}" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M20 15.8L18.4 18.8V28.5H21.6V18.8L20 15.8Z" stroke="${strokeColor}" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="20" y1="18.2" x2="20" y2="28" stroke="${strokeColor}" stroke-width="1.1"/>
+        <path d="M14.5 28.5C14.5 26.8 16.5 26.8 16.5 28.5H23.5C23.5 26.8 25.5 26.8 25.5 28.5" stroke="${strokeColor}" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="20" y1="28.5" x2="20" y2="33.5" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="20" cy="34.8" r="1.2" fill="${strokeColor}"/>
+        <path d="M9 17.5C7 23 7.5 29.5 11.5 34" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M11.5 19C10 23.5 10.5 28.5 13.5 32.5" stroke="${strokeColor}" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M31 17.5C33 23 32.5 29.5 28.5 34" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M28.5 19C30 23.5 29.5 28.5 26.5 32.5" stroke="${strokeColor}" stroke-width="1.4" stroke-linecap="round"/>
       </svg>`;
   }
 
