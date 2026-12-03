@@ -1042,7 +1042,7 @@ window.SolitaireApp.App = (async () => {
 
   boardEl.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
-    if (Date.now() - lastCardInteractionTs < 350) return;
+    if (Date.now() - lastCardInteractionTs < 120) return;
     if (e.target.closest('.card') || e.target.closest('.signpost-target') || e.target.closest('.slot-stock')) {
       return;
     }
@@ -1056,10 +1056,10 @@ window.SolitaireApp.App = (async () => {
     if (!boardTracking) return;
     const dx = e.clientX - boardTouchStartX;
     const dy = e.clientY - boardTouchStartY;
-    const minSwipeWidth = window.innerWidth * 0.5;
+    const minSwipeWidth = Math.min(110, window.innerWidth * 0.26);
     const canUndo = !state.isGameOver && state.history.length > 0 && !autoCompleting;
 
-    if (canUndo && dx <= -minSwipeWidth && Math.abs(dx) > Math.abs(dy) * 2) {
+    if (canUndo && dx <= -minSwipeWidth && Math.abs(dx) > Math.abs(dy) * 1.25) {
       if (!boardSwiped) {
         triggerHaptic('tap');
       }
@@ -1076,16 +1076,16 @@ window.SolitaireApp.App = (async () => {
     boardTracking = false;
     swipeBadgeEl.classList.remove('visible');
 
-    if (isCancel || Date.now() - lastCardInteractionTs < 350) {
+    if (isCancel || Date.now() - lastCardInteractionTs < 120) {
       boardSwiped = false;
       return;
     }
 
     const dx = e.clientX - boardTouchStartX;
     const dy = e.clientY - boardTouchStartY;
-    const minSwipeWidth = window.innerWidth * 0.5;
+    const minSwipeWidth = Math.min(110, window.innerWidth * 0.26);
 
-    if (boardSwiped || (dx <= -minSwipeWidth && Math.abs(dx) > Math.abs(dy) * 2)) {
+    if (boardSwiped || (dx <= -minSwipeWidth && Math.abs(dx) > Math.abs(dy) * 1.25)) {
       boardSwiped = false;
       undoMove();
       return;
