@@ -532,6 +532,8 @@ window.SolitaireApp.App = (async () => {
       el.innerHTML = C.renderSolid4ColorCardSVG(card);
     } else if (state.faceTheme === 'canasta-lite') {
       el.innerHTML = C.renderCanastaLiteCardSVG(card);
+    } else if (state.faceTheme === 'royal-lineart') {
+      el.innerHTML = C.renderRoyalLineArtCardSVG(card);
     } else if (state.faceTheme === 'canasta') {
       el.innerHTML = C.renderCanastaCardSVG(card);
     } else {
@@ -738,7 +740,7 @@ window.SolitaireApp.App = (async () => {
   }
 
   function applyThemeClasses() {
-    document.body.classList.remove('royal-gold', 'face-tinted', 'face-watermark', 'face-solid4', 'face-canasta-lite', 'face-canasta');
+    document.body.classList.remove('royal-gold', 'face-tinted', 'face-watermark', 'face-solid4', 'face-canasta-lite', 'face-royal-lineart', 'face-canasta');
     if (state.royalGold && state.wins >= C.ROYAL_GOLD_REQ) {
       document.body.classList.add('royal-gold');
       document.getElementById('meta-theme-color').setAttribute('content', '#0f172a');
@@ -810,7 +812,7 @@ window.SolitaireApp.App = (async () => {
       if (colCards.length === 0) {
         const emptyBox = document.createElement('div');
         emptyBox.className = 'column-empty-target';
-        emptyBox.textContent = 'K';
+        emptyBox.innerHTML = C.renderKingLineArtSVG();
         colEl.appendChild(emptyBox);
       } else {
         const maxUsable = Math.max(180, availHeight - 88);
@@ -874,19 +876,20 @@ window.SolitaireApp.App = (async () => {
       ? `<span>&#128243;</span><span>${t('onLabel')}</span>`
       : `<span>&#128244;</span><span>${t('offLabel')}</span>`;
 
-    // Face themes
+    // Face themes (Visual Card Previews)
     const facesGrid = document.getElementById('face-themes-grid');
     facesGrid.innerHTML = '';
     C.FACE_THEMES.forEach(ft => {
       const unlocked = state.wins >= ft.req;
       const active = state.faceTheme === ft.id;
       const reqText = ft.req === 0
-        ? t('unlockedFree')
-        : (unlocked ? `\u2713 ${C.formatWinsLabel(ft.req, state.lang)}` : `\ud83d\udd12 ${C.formatWinsLabel(ft.req, state.lang)}`);
+        ? '\u2713'
+        : (unlocked ? `\u2713 ${ft.req}` : `\ud83d\udd12 ${ft.req}`);
       const btn = document.createElement('button');
       btn.className = 'unlock-card' + (active ? ' active' : '') + (!unlocked ? ' locked' : '');
       btn.innerHTML = `
         ${active ? '<span class="unlock-check">\u2713</span>' : ''}
+        <div class="unlock-preview">${C.renderFacePreviewSVG(ft.id)}</div>
         <span class="unlock-name">${C.I18N[state.lang].faces[ft.id]}</span>
         <span class="unlock-req">${reqText}</span>
       `;
@@ -902,19 +905,20 @@ window.SolitaireApp.App = (async () => {
       facesGrid.appendChild(btn);
     });
 
-    // Back themes
+    // Back themes (Visual Card Back Previews)
     const backsGrid = document.getElementById('back-themes-grid');
     backsGrid.innerHTML = '';
     C.BACK_THEMES.forEach(bt => {
       const unlocked = state.wins >= bt.req;
       const active = state.backTheme === bt.id;
       const reqText = bt.req === 0
-        ? t('unlockedFree')
-        : (unlocked ? `\u2713 ${C.formatWinsLabel(bt.req, state.lang)}` : `\ud83d\udd12 ${C.formatWinsLabel(bt.req, state.lang)}`);
+        ? '\u2713'
+        : (unlocked ? `\u2713 ${bt.req}` : `\ud83d\udd12 ${bt.req}`);
       const btn = document.createElement('button');
       btn.className = 'unlock-card' + (active ? ' active' : '') + (!unlocked ? ' locked' : '');
       btn.innerHTML = `
         ${active ? '<span class="unlock-check">\u2713</span>' : ''}
+        <div class="unlock-preview">${C.renderCardBackSVG(bt.id)}</div>
         <span class="unlock-name">${C.I18N[state.lang].backs[bt.id]}</span>
         <span class="unlock-req">${reqText}</span>
       `;
@@ -938,8 +942,9 @@ window.SolitaireApp.App = (async () => {
     rBtn.className = 'unlock-card' + (state.royalGold ? ' active' : '') + (!royalUnlocked ? ' locked' : '');
     rBtn.innerHTML = `
       ${state.royalGold ? '<span class="unlock-check">\u2713</span>' : ''}
-      <span class="unlock-name">\u265b ${t('royalName')}</span>
-      <span class="unlock-req">${!royalUnlocked ? `\ud83d\udd12 ${C.formatWinsLabel(C.ROYAL_GOLD_REQ, state.lang)}` : (state.royalGold ? t('royalActive') : t('royalReady'))}</span>
+      <div class="unlock-preview royal-preview">${C.renderKingLineArtSVG('#fef08a')}</div>
+      <span class="unlock-name">${t('royalName')}</span>
+      <span class="unlock-req">${!royalUnlocked ? `\ud83d\udd12 ${C.ROYAL_GOLD_REQ}` : (state.royalGold ? t('royalActive') : t('royalReady'))}</span>
     `;
     if (royalUnlocked) {
       rBtn.addEventListener('click', () => {
