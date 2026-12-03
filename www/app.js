@@ -957,6 +957,7 @@ window.SolitaireApp.App = (async () => {
     }
     royalBox.appendChild(rBtn);
   }
+  }
 
   function openModal(id) {
     if (id === 'modal-settings') renderSettingsModal();
