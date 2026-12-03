@@ -431,8 +431,168 @@ window.SolitaireApp.Config = (() => {
       `;
     };
 
-    let segs = '';
-    for (let i = 0; i < 8; i++) {
+    return `
+      <svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">
+        ${corners}
+        <rect x="16" y="11.5" width="28" height="65" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.3"/>
+        <g>${renderCourtHalf()}</g>
+        <g transform="translate(60, 88) rotate(180)">${renderCourtHalf()}</g>
+        <line x1="16" y1="44" x2="44" y2="44" stroke="#0f172a" stroke-width="1.1"/>
+      </svg>`;
+  }
+
+  function renderRoyalLineArtCardSVG(card) {
+    const red = isRed(card.suit);
+    const suitColor = red ? '#dc2626' : '#0f172a';
+    const lineInk = '#0f172a';
+    const rTxt = rankLabel(card.rank);
+    const pathD = SUIT_PATHS[card.suit];
+
+    const pip = (cx, cy, size = 12, invert = false, fill = suitColor) => {
+      const s = size / 24;
+      const tr = invert
+        ? `translate(${cx}, ${cy}) rotate(180) scale(${s}) translate(-12, -12)`
+        : `translate(${cx}, ${cy}) scale(${s}) translate(-12, -12)`;
+      return `<path d="${pathD}" fill="${fill}" transform="${tr}"/>`;
+    };
+
+    const corners = `
+      <rect x="2.2" y="2.2" width="55.6" height="83.6" rx="4.5" fill="none" stroke="${suitColor}" stroke-width="1.2"/>
+      <text x="9.5" y="17" text-anchor="middle" font-size="16" font-weight="900" fill="${suitColor}" letter-spacing="-0.8">${rTxt}</text>
+      ${pip(9.5, 25.5, 11, false)}
+      <g transform="translate(60, 88) rotate(180)">
+        <text x="9.5" y="17" text-anchor="middle" font-size="16" font-weight="900" fill="${suitColor}" letter-spacing="-0.8">${rTxt}</text>
+        ${pip(9.5, 25.5, 11, false)}
+      </g>
+    `;
+
+    if (card.rank === 1) {
+      return `
+        <svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">
+          ${corners}
+          <circle cx="30" cy="44" r="15.5" fill="none" stroke="${suitColor}" stroke-width="1.2"/>
+          <circle cx="30" cy="44" r="12.8" fill="none" stroke="${suitColor}" stroke-width="0.7" stroke-dasharray="2.2 1.6"/>
+          <path d="M24.5 29.5L27 25.5L30 28L33 25.5L35.5 29.5Z" fill="none" stroke="${suitColor}" stroke-width="1.1" stroke-linejoin="round"/>
+          ${pip(30, 44.5, 20, false)}
+          <path d="M26 44C26 41 34 41 34 44" fill="none" stroke="#ffffff" stroke-width="0.9"/>
+        </svg>`;
+    }
+
+    if (card.rank >= 11) {
+      const isQueen = card.rank === 12;
+      const isJack = card.rank === 11;
+      const crown = isQueen
+        ? `<path d="M22.5 19L24.5 14L27.5 17L30 13.5L32.5 17L35.5 14L37.5 19Z" fill="#ffffff" stroke="${lineInk}" stroke-width="1.15" stroke-linejoin="round"/>
+           <circle cx="30" cy="17.2" r="1" fill="${suitColor}"/>`
+        : isJack
+        ? `<path d="M22 19L24 15H36L38 19Z" fill="#ffffff" stroke="${lineInk}" stroke-width="1.15" stroke-linejoin="round"/>
+           <line x1="26" y1="15" x2="26" y2="19" stroke="${lineInk}" stroke-width="0.9"/>
+           <line x1="30" y1="15" x2="30" y2="19" stroke="${lineInk}" stroke-width="0.9"/>
+           <line x1="34" y1="15" x2="34" y2="19" stroke="${lineInk}" stroke-width="0.9"/>`
+        : `<path d="M22 19L23.5 13.5L27 17L30 13L33 17L36.5 13.5L38 19Z" fill="#ffffff" stroke="${lineInk}" stroke-width="1.15" stroke-linejoin="round"/>
+           <circle cx="23.5" cy="12.5" r="0.9" fill="${lineInk}"/>
+           <circle cx="30" cy="12" r="1" fill="${lineInk}"/>
+           <circle cx="36.5" cy="12.5" r="0.9" fill="${lineInk}"/>`;
+
+      const sideAttribute = isQueen
+        ? `<line x1="43.5" y1="43" x2="43.5" y2="23" stroke="${lineInk}" stroke-width="1.15"/>
+           <path d="M43.5 34Q46.5 32 47 34.5Q44.5 36 43.5 34Z" fill="none" stroke="${lineInk}" stroke-width="0.9"/>
+           <path d="M43.5 29Q40.5 27 40 29.5Q42.5 31 43.5 29Z" fill="none" stroke="${lineInk}" stroke-width="0.9"/>
+           <circle cx="43.5" cy="20.5" r="3.6" fill="#ffffff" stroke="${suitColor}" stroke-width="1.1"/>
+           <circle cx="43.5" cy="20.5" r="1.6" fill="none" stroke="${suitColor}" stroke-width="0.9"/>`
+        : `<path d="M43.5 36L42.3 18L43.5 14.5L44.7 18L43.5 36Z" fill="#ffffff" stroke="${lineInk}" stroke-width="1.1" stroke-linejoin="round"/>
+           <line x1="43.5" y1="18" x2="43.5" y2="35" stroke="${lineInk}" stroke-width="0.7"/>
+           <path d="M40.2 36.2H46.8" stroke="${lineInk}" stroke-width="1.4" stroke-linecap="round"/>
+           <line x1="43.5" y1="36.5" x2="43.5" y2="41.5" stroke="${lineInk}" stroke-width="1.3"/>`;
+
+      const beard = card.rank === 13
+        ? `<path d="M26 25.5C26 28.5 29 29.5 32.5 28.5C34.5 28 35.5 26.8 34.5 25.5" fill="none" stroke="${lineInk}" stroke-width="1.1" stroke-linecap="round"/>`
+        : '';
+
+      const halfFigure = `
+        ${crown}
+        <line x1="21.5" y1="20.6" x2="38.5" y2="20.6" stroke="${lineInk}" stroke-width="1.1"/>
+        <path d="M24 20.6C21.5 23 21.5 27.5 23.5 30" fill="none" stroke="${lineInk}" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M25.8 20.6C24 23 24 26.5 25.5 28.8" fill="none" stroke="${lineInk}" stroke-width="1" stroke-linecap="round"/>
+        <path d="M26.5 20.8V26.5C26.5 28.8 28.8 30 31.5 29.5C34 29 35.2 27.2 35.2 24.8V20.8" fill="#ffffff" stroke="${lineInk}" stroke-width="1.1"/>
+        <circle cx="32.4" cy="23.4" r="0.85" fill="${lineInk}"/>
+        ${beard}
+        <path d="M18 44L23 31.5L38.5 44" fill="#ffffff" stroke="${lineInk}" stroke-width="1.15" stroke-linejoin="round"/>
+        <line x1="21.5" y1="35.5" x2="33.5" y2="44" stroke="${lineInk}" stroke-width="1"/>
+        <line x1="24.5" y1="33.5" x2="36.5" y2="43" stroke="${lineInk}" stroke-width="1"/>
+        <rect x="41.5" y="37.2" width="4" height="3.2" rx="1" fill="#ffffff" stroke="${lineInk}" stroke-width="1"/>
+        ${sideAttribute}
+      `;
+
+      return `
+        <svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">
+          ${corners}
+          <g>${halfFigure}</g>
+          <g transform="translate(60, 88) rotate(180)">${halfFigure}</g>
+        </svg>`;
+    }
+
+    const pipLayouts = {
+      2: [[30, 21, false], [30, 67, true]],
+      3: [[30, 21, false], [30, 44, false], [30, 67, true]],
+      4: [[22, 21, false], [38, 21, false], [22, 67, true], [38, 67, true]],
+      5: [[22, 21, false], [38, 21, false], [30, 44, false], [22, 67, true], [38, 67, true]],
+      6: [[22, 21, false], [38, 21, false], [22, 44, false], [38, 44, false], [22, 67, true], [38, 67, true]],
+      7: [[22, 21, false], [38, 21, false], [30, 32.5, false], [22, 44, false], [38, 44, false], [22, 67, true], [38, 67, true]],
+      8: [[22, 21, false], [38, 21, false], [30, 32.5, false], [22, 44, false], [38, 44, false], [30, 55.5, true], [22, 67, true], [38, 67, true]],
+      9: [[22, 19, false], [38, 19, false], [22, 35.5, false], [38, 35.5, false], [30, 44, false], [22, 52.5, true], [38, 52.5, true], [22, 69, true], [38, 69, true]],
+      10: [[22, 19, false], [38, 19, false], [30, 27.2, false], [22, 35.5, false], [38, 35.5, false], [22, 52.5, true], [38, 52.5, true], [30, 60.8, true], [22, 69, true], [38, 69, true]]
+    };
+
+    const pts = pipLayouts[card.rank];
+    const sz = card.rank >= 9 ? 10.5 : 12;
+    const pipsSvg = pts.map(([x, y, inv]) => pip(x, y, sz, inv)).join('');
+    const centerFiligree = (card.rank % 2 === 0)
+      ? `<circle cx="30" cy="44" r="5.5" fill="none" stroke="${suitColor}" stroke-width="0.7" stroke-opacity="0.35"/>
+         <path d="M30 36V52M22 44H38" stroke="${suitColor}" stroke-width="0.6" stroke-opacity="0.28"/>`
+      : '';
+
+    return `<svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">${corners}${centerFiligree}${pipsSvg}</svg>`;
+  }
+
+  function renderFacePreviewSVG(themeId) {
+    const sampleCard = { suit: 'spades', rank: 13 };
+    if (themeId === 'watermark') return renderWatermarkCardSVG({ suit: 'hearts', rank: 1 });
+    if (themeId === 'solid4') return renderSolid4ColorCardSVG({ suit: 'diamonds', rank: 13 });
+    if (themeId === 'canasta-lite') return renderCanastaLiteCardSVG(sampleCard);
+    if (themeId === 'royal-lineart') return renderRoyalLineArtCardSVG(sampleCard);
+    if (themeId === 'canasta') return renderCanastaCardSVG({ suit: 'hearts', rank: 12 });
+
+    const isTinted = themeId === 'tinted';
+    const bg = isTinted ? '#fff5f5' : '#ffffff';
+    const border = isTinted ? '#fca5a5' : '#cbd5e1';
+    const pathD = SUIT_PATHS.hearts;
+    return `
+      <svg class="card-full-svg" viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="58" height="86" rx="5" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
+        <text x="12" y="18" text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626">A</text>
+        <path d="${pathD}" fill="#dc2626" transform="translate(47, 13) scale(0.5) translate(-12, -12)"/>
+        <text x="30" y="48" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">A</text>
+        <path d="${pathD}" fill="#dc2626" transform="translate(30, 64) scale(0.85) translate(-12, -12)"/>
+      </svg>`;
+  }
+
+  function renderKingLineArtSVG(strokeColor = 'currentColor') {
+    return `
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 14L12 7L16.5 11.5L20 6L23.5 11.5L28 7L30 14Z" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="9.5" y1="16.5" x2="30.5" y2="16.5" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M13 16.5C10.5 20 10.5 25.5 13 29" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M27 16.5C29.5 20 29.5 25.5 27 29" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15.5 17V24.5C15.5 27.5 17.5 29.5 20 29.5C22.5 29.5 24.5 27.5 24.5 24.5V17" stroke="${strokeColor}" stroke-width="2"/>
+        <circle cx="18.2" cy="21.5" r="1.1" fill="${strokeColor}"/>
+        <circle cx="21.8" cy="21.5" r="1.1" fill="${strokeColor}"/>
+        <path d="M16.5 25.5C18 27.2 22 27.2 23.5 25.5" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11 35C13 31.5 16.5 30.5 20 30.5C23.5 30.5 27 31.5 29 35" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+  }
+
+  function eightPointStarSVG(cx, cy, rOuter, rInner) {
     let segs = '';
     for (let i = 0; i < 8; i++) {
       const a0 = (i * 45 - 90) * Math.PI / 180;
